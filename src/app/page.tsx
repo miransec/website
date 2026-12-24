@@ -98,6 +98,31 @@ export default function HomePage() {
         </p>
       </section>
 
+      {/* ── PROOF BAND ── */}
+      <section aria-label="Proof in numbers" className="fade-in-up mt-10">
+        <dl className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {[
+            { value: "2,400+", label: "passing tests across 3 shipped systems" },
+            { value: "27", label: "FORCE-RLS tables enforcing tenant isolation" },
+            { value: "3 tools", label: "open-source security tools · 72 tests" },
+            { value: "Lab-verified", label: "WordPress plugin vulnerability research" },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-md border border-border bg-surface px-4 py-4 transition-colors duration-200 hover:border-[var(--border-glow)]"
+            >
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="font-display text-[22px] font-bold tracking-[-0.02em] text-fg md:text-2xl">
+                {stat.value}
+              </dd>
+              <dd className="mt-1 text-[11.5px] leading-snug text-fg-subtle">
+                {stat.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* ── SELECTED SYSTEMS ── */}
       <section className="mt-14 md:mt-16" aria-labelledby="systems-heading">
         <div className="flex items-center gap-3 border-b border-border pb-3 mb-6">
@@ -181,7 +206,11 @@ export default function HomePage() {
       </section>
 
       {/* ── SECURITY RESEARCH ── */}
-      <section className="mt-14 md:mt-16" aria-labelledby="security-heading">
+      <section
+        id="security"
+        className="mt-14 scroll-mt-24 md:mt-16"
+        aria-labelledby="security-heading"
+      >
         <div className="flex items-center gap-3 border-b border-border pb-3 mb-6">
           <span className="section-accent-bar" aria-hidden="true" />
           <h2
@@ -191,39 +220,59 @@ export default function HomePage() {
             security research
           </h2>
         </div>
-        <p className="max-w-2xl text-[14px] leading-relaxed text-fg-muted">
-          Protection-first, fully legal vulnerability research. Before any
-          research I check for a bounty program, VDP, or security.txt and stay
-          inside published scope; where no program exists, I observe public
-          pages only and report findings privately to the owner with exact
-          evidence, impact, and a concrete fix. WordPress plugin
-          vulnerabilities are verified in my own local lab, never on live
-          sites. Details are published only after a fix ships.
-        </p>
-        <p className="mt-4 font-mono-ui text-[12px] leading-relaxed text-fg-subtle">
+
+        {/* Terminal panel */}
+        <div className="overflow-hidden rounded-lg border border-[#1e4630] bg-[#071009] shadow-[0_0_60px_rgba(0,255,136,0.05)]">
+          <div className="flex items-center gap-2 border-b border-[#14301f] px-4 py-2.5 font-mono-ui text-[11px] text-[#2f6b47]">
+            <span aria-hidden="true">● ● ●</span>
+            <span className="ml-2">miransec@quetta: ~/security-research</span>
+          </div>
+          <div className="px-4 py-5 font-mono-ui text-[12.5px] leading-[1.9] text-[#9fd8b4] md:px-6 md:text-[13px]">
+            <p>
+              <span className="text-[#4ade80]">$</span> cat approach.md
+            </p>
+            <p>
+              <span className="text-[#eafff1]">scope-first</span>
+              {"  "}— bounty / VDP / security.txt checked before any research;
+              no program = public pages only
+            </p>
+            <p>
+              <span className="text-[#eafff1]">lab-verified</span>
+              {"  "}— WordPress plugin flaws confirmed in my own local lab,
+              never on live sites
+            </p>
+            <p>
+              <span className="text-[#eafff1]">private disclosure</span>
+              {"  "}— exact evidence, impact, concrete fix; published only
+              after the fix ships
+            </p>
+            <p className="mt-3">
+              <span className="text-[#4ade80]">$</span> ls ./tools
+            </p>
+            <p>
+              lead-ranker<span className="text-[#2f6b47]"> (22 tests)</span>
+              {"  "}headers-auditor
+              <span className="text-[#2f6b47]"> (29 tests)</span>
+              {"  "}disclosure-checker
+              <span className="text-[#2f6b47]"> (21 tests)</span>
+            </p>
+            <p className="mt-3">
+              <span className="text-[#4ade80]">$</span> status
+              {"  "}
+              <span className="text-[#4ade80]">
+                ● open to security research roles + audits
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <p className="mt-5 font-mono-ui text-[12px] leading-relaxed text-fg-subtle">
           IDOR &amp; broken access control · authentication/session flaws ·
           business-logic and checkout flaws · WordPress plugin vulnerabilities
           (lab-verified) · prompt injection &amp; AI agent security · security
           headers, CSP, and cookie auditing
         </p>
-        <ul className="mt-6 space-y-3 text-[13px] leading-relaxed text-fg-muted">
-          <li>
-            <span className="font-mono-ui text-fg">lead-ranker</span> —
-            evidence-based HIGH/MEDIUM/LOW passive-lead scoring with
-            explainable rules and registry dedupe · 22 tests
-          </li>
-          <li>
-            <span className="font-mono-ui text-fg">headers-auditor</span> —
-            deep CSP/HSTS/cookie-flag audit with A–F grade and fix snippets ·
-            29 tests
-          </li>
-          <li>
-            <span className="font-mono-ui text-fg">disclosure-checker</span>{" "}
-            — checks for a bounty program, VDP, or security.txt before any
-            research · 21 tests
-          </li>
-        </ul>
-        <p className="mt-6 text-[13px] leading-relaxed text-fg-muted">
+        <p className="mt-4 text-[13px] leading-relaxed text-fg-muted">
           Found something, or want a security review?{" "}
           <a
             href={siteConfig.email.href}
@@ -236,7 +285,7 @@ export default function HomePage() {
       </section>
 
       {/* ── HIRE ME ── */}
-      <section className="mt-14 md:mt-16" aria-labelledby="hire-heading">
+      <section id="hire" className="mt-14 scroll-mt-24 md:mt-16" aria-labelledby="hire-heading">
         <div className="flex items-center gap-3 border-b border-border pb-3 mb-6">
           <span className="section-accent-bar" aria-hidden="true" />
           <h2
@@ -250,28 +299,37 @@ export default function HomePage() {
           Available for remote roles, contract, and freelance projects —
           2,400+ passing tests across the three systems above.
         </p>
-        <ul className="mt-6 space-y-3 text-[13px] leading-relaxed text-fg-muted">
-          <li>
-            <span className="text-fg">RAG chatbot over your documents</span> —
-            hybrid retrieval (full-text + pgvector), cited answers, abstention
-            when evidence is weak, tenant isolation enforced at the database
-            level.
-          </li>
-          <li>
-            <span className="text-fg">AI agent automation</span> — controlled
-            tool calling with authorization outside the prompt, idempotency,
-            and human approval gates for sensitive actions.
-          </li>
-          <li>
-            <span className="text-fg">Python backend APIs</span> — FastAPI +
-            PostgreSQL + Redis, RBAC, rate limiting, audit logging, tested
-            with pytest and Playwright.
-          </li>
-          <li>
-            <span className="text-fg">Security audit</span> —
-            security-headers/CSP/cookie review with a graded report and fix
-            snippets; access-control and IDOR review of your web app or API.
-          </li>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {[
+            {
+              title: "RAG chatbot over your documents",
+              body: "Hybrid retrieval (full-text + pgvector), cited answers, abstention when evidence is weak, tenant isolation enforced at the database level.",
+            },
+            {
+              title: "AI agent automation",
+              body: "Controlled tool calling with authorization outside the prompt, idempotency, and human approval gates for sensitive actions.",
+            },
+            {
+              title: "Python backend APIs",
+              body: "FastAPI + PostgreSQL + Redis, RBAC, rate limiting, audit logging, tested with pytest and Playwright.",
+            },
+            {
+              title: "Security audit",
+              body: "Security-headers/CSP/cookie review with a graded report and fix snippets; access-control and IDOR review of your web app or API.",
+            },
+          ].map((service) => (
+            <li
+              key={service.title}
+              className="rounded-md border border-border bg-surface px-5 py-4 transition-all duration-200 hover:border-[var(--border-glow)] hover:-translate-y-px"
+            >
+              <p className="text-[14px] font-semibold text-fg">
+                {service.title}
+              </p>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">
+                {service.body}
+              </p>
+            </li>
+          ))}
         </ul>
         <p className="mt-6 text-[13px] leading-relaxed text-fg-muted">
           Tell me what you&apos;re building:{" "}

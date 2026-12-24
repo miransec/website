@@ -207,12 +207,14 @@ describe("navigation and critical links", () => {
   it("exposes the required primary nav destinations", () => {
     expect(navLinks.map((l) => l.href)).toEqual([
       "/projects",
+      "/#security",
       "/about",
       "/writing",
       "/contact",
     ]);
     expect(navLinks.map((l) => l.label)).toEqual([
       "work",
+      "security",
       "about",
       "writing",
       "contact",

@@ -44,6 +44,7 @@ export type SiteConfig = typeof siteConfig;
 
 export const navLinks = [
   { href: "/projects", label: "work" },
+  { href: "/#security", label: "security" },
   { href: "/about", label: "about" },
   { href: "/writing", label: "writing" },
   { href: "/contact", label: "contact" },
