@@ -3,7 +3,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact Miran at ${siteConfig.email.address}.`,
+  description: `Contact Muhammad Miran at ${siteConfig.email.address} — remote AI engineering roles, contract work, and security audits.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -17,8 +17,8 @@ export default function ContactPage() {
         Get in touch
       </h1>
       <p className="mt-4 max-w-md text-[15px] leading-relaxed text-fg-muted">
-        For internship and engineering conversations related to AI systems,
-        backend work, and secure infrastructure.
+        For remote AI Engineer / Security Researcher roles, contract work,
+        security audits, and responsible-disclosure conversations.
       </p>
 
       <a

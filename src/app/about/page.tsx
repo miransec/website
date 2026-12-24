@@ -7,7 +7,7 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Miran — AI engineer focused on systems where models work inside reliable backend and security boundaries.",
+    "About Muhammad Miran — AI engineer and security researcher focused on systems where models work inside reliable backend and security boundaries.",
   alternates: { canonical: "/about" },
 };
 
@@ -22,10 +22,10 @@ export default function AboutPage() {
         <ProfileAvatar size={64} className="shrink-0" />
         <div className="min-w-0">
           <h1 className="font-display text-3xl font-bold tracking-[-0.03em] text-fg md:text-4xl">
-            {siteConfig.name}
+            {siteConfig.fullName}
           </h1>
           <p className="mt-1 font-mono-ui text-xs text-fg-subtle">
-            AI engineering · secure systems
+            AI engineering · security research · Quetta, Pakistan (UTC+5)
           </p>
         </div>
       </div>
@@ -44,8 +44,17 @@ export default function AboutPage() {
           evidence without becoming the security boundary itself.
         </p>
         <p>
-          I&apos;m currently looking for internship opportunities where I can
-          contribute to real AI systems and keep developing as an engineer.
+          Alongside building, I research vulnerabilities — WordPress plugin
+          flaws verified in my own local lab, plus access-control, auth, and
+          AI-agent security issues — and report them privately to owners with
+          exact evidence, impact, and a concrete fix. Details are published
+          only after a fix ships.
+        </p>
+        <p>
+          I&apos;m open to remote AI Engineer / Security Researcher roles and
+          contract work, working worldwide from Quetta, Pakistan (UTC+5) —
+          comfortable overlap with Gulf and EU hours, async-first with US
+          teams.
         </p>
       </div>
 

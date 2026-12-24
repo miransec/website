@@ -70,7 +70,7 @@ export default function AtlasCorePage() {
             },
             {
               label: "tests",
-              value: `${atlascoreMetrics.backendTests.passed} backend · ${atlascoreMetrics.evaluations.passed}/${atlascoreMetrics.evaluations.total} evals`,
+              value: `${atlascoreMetrics.backendTests.passed} backend · ${atlascoreMetrics.evaluations.passRate} deterministic eval pass`,
             },
             {
               label: "commit",
@@ -289,7 +289,7 @@ export default function AtlasCorePage() {
               },
               {
                 label: "Deterministic evals",
-                value: `${atlascoreMetrics.evaluations.passed}/${atlascoreMetrics.evaluations.total} · ${atlascoreMetrics.evaluations.passRate}`,
+                value: `${atlascoreMetrics.evaluations.passRate} pass rate`,
               },
               {
                 label: "Ruff",

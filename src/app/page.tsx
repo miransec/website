@@ -17,21 +17,21 @@ export default function HomePage() {
       <section className="fade-in max-w-2xl">
         {/* Eyebrow */}
         <p className="eyebrow-line font-mono-ui text-[11px] tracking-[0.12em] uppercase text-accent-fg mb-5 flex items-center">
-          AI engineer · secure systems
+          AI engineer · security researcher
         </p>
 
         {/* Name — gradient */}
         <h1
           className="font-display font-bold leading-[0.92] tracking-[-0.03em]"
           style={{
-            fontSize: "clamp(52px, 8vw, 88px)",
+            fontSize: "clamp(44px, 7vw, 76px)",
             background: "linear-gradient(135deg, #ffffff 0%, #e8e8e8 40%, #a8c8e8 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             backgroundClip: "text",
           }}
         >
-          {siteConfig.name}
+          {siteConfig.fullName}
         </h1>
 
         {/* Tagline */}
@@ -69,6 +69,12 @@ export default function HomePage() {
           >
             GitHub
           </a>
+          <Link
+            href="/resume"
+            className="font-mono-ui text-[12px] rounded-md px-4 py-2 border border-border-strong text-fg-subtle transition-colors duration-200 hover:text-fg hover:border-fg-subtle"
+          >
+            Resume
+          </Link>
           <Link
             href="/contact"
             className="font-mono-ui text-[12px] rounded-md px-4 py-2 border border-border-strong text-fg-subtle transition-colors duration-200 hover:text-fg hover:border-fg-subtle"
@@ -172,6 +178,110 @@ export default function HomePage() {
             );
           })}
         </div>
+      </section>
+
+      {/* ── SECURITY RESEARCH ── */}
+      <section className="mt-14 md:mt-16" aria-labelledby="security-heading">
+        <div className="flex items-center gap-3 border-b border-border pb-3 mb-6">
+          <span className="section-accent-bar" aria-hidden="true" />
+          <h2
+            id="security-heading"
+            className="font-mono-ui text-[10px] tracking-[0.14em] uppercase text-fg-subtle"
+          >
+            security research
+          </h2>
+        </div>
+        <p className="max-w-2xl text-[14px] leading-relaxed text-fg-muted">
+          Protection-first, fully legal vulnerability research. Before any
+          research I check for a bounty program, VDP, or security.txt and stay
+          inside published scope; where no program exists, I observe public
+          pages only and report findings privately to the owner with exact
+          evidence, impact, and a concrete fix. WordPress plugin
+          vulnerabilities are verified in my own local lab, never on live
+          sites. Details are published only after a fix ships.
+        </p>
+        <p className="mt-4 font-mono-ui text-[12px] leading-relaxed text-fg-subtle">
+          IDOR &amp; broken access control · authentication/session flaws ·
+          business-logic and checkout flaws · WordPress plugin vulnerabilities
+          (lab-verified) · prompt injection &amp; AI agent security · security
+          headers, CSP, and cookie auditing
+        </p>
+        <ul className="mt-6 space-y-3 text-[13px] leading-relaxed text-fg-muted">
+          <li>
+            <span className="font-mono-ui text-fg">lead-ranker</span> —
+            evidence-based HIGH/MEDIUM/LOW passive-lead scoring with
+            explainable rules and registry dedupe · 22 tests
+          </li>
+          <li>
+            <span className="font-mono-ui text-fg">headers-auditor</span> —
+            deep CSP/HSTS/cookie-flag audit with A–F grade and fix snippets ·
+            29 tests
+          </li>
+          <li>
+            <span className="font-mono-ui text-fg">disclosure-checker</span>{" "}
+            — checks for a bounty program, VDP, or security.txt before any
+            research · 21 tests
+          </li>
+        </ul>
+        <p className="mt-6 text-[13px] leading-relaxed text-fg-muted">
+          Found something, or want a security review?{" "}
+          <a
+            href={siteConfig.email.href}
+            className="text-accent-fg hover:underline"
+          >
+            {siteConfig.email.address}
+          </a>{" "}
+          — good-faith reports stay private until a fix is out.
+        </p>
+      </section>
+
+      {/* ── HIRE ME ── */}
+      <section className="mt-14 md:mt-16" aria-labelledby="hire-heading">
+        <div className="flex items-center gap-3 border-b border-border pb-3 mb-6">
+          <span className="section-accent-bar" aria-hidden="true" />
+          <h2
+            id="hire-heading"
+            className="font-mono-ui text-[10px] tracking-[0.14em] uppercase text-fg-subtle"
+          >
+            hire me
+          </h2>
+        </div>
+        <p className="max-w-2xl text-[14px] leading-relaxed text-fg-muted">
+          Available for remote roles, contract, and freelance projects —
+          2,400+ passing tests across the three systems above.
+        </p>
+        <ul className="mt-6 space-y-3 text-[13px] leading-relaxed text-fg-muted">
+          <li>
+            <span className="text-fg">RAG chatbot over your documents</span> —
+            hybrid retrieval (full-text + pgvector), cited answers, abstention
+            when evidence is weak, tenant isolation enforced at the database
+            level.
+          </li>
+          <li>
+            <span className="text-fg">AI agent automation</span> — controlled
+            tool calling with authorization outside the prompt, idempotency,
+            and human approval gates for sensitive actions.
+          </li>
+          <li>
+            <span className="text-fg">Python backend APIs</span> — FastAPI +
+            PostgreSQL + Redis, RBAC, rate limiting, audit logging, tested
+            with pytest and Playwright.
+          </li>
+          <li>
+            <span className="text-fg">Security audit</span> —
+            security-headers/CSP/cookie review with a graded report and fix
+            snippets; access-control and IDOR review of your web app or API.
+          </li>
+        </ul>
+        <p className="mt-6 text-[13px] leading-relaxed text-fg-muted">
+          Tell me what you&apos;re building:{" "}
+          <a
+            href={siteConfig.email.href}
+            className="text-accent-fg hover:underline"
+          >
+            {siteConfig.email.address}
+          </a>
+        </p>
       </section>
 
       {/* ── CURRENTLY ── */}

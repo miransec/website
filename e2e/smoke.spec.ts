@@ -5,7 +5,7 @@ const siteConfigEmail = "contact@muhammadmiran.com";
 test.describe("portfolio smoke", () => {
   test("home page shows brand and selected systems", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: "Miran" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Muhammad Miran" })).toBeVisible();
     await expect(
       page.getByText("AI engineer building secure, intelligent systems."),
     ).toBeVisible();
@@ -17,11 +17,11 @@ test.describe("portfolio smoke", () => {
       page.getByRole("link", { name: /View engineering case study/i }).first(),
     ).toBeVisible();
     await expect(page.getByText(/1,493 tests/).first()).toBeVisible();
-    await expect(page.getByText(/717 backend tests/)).toBeVisible();
+    await expect(page.getByText(/709 backend tests/)).toBeVisible();
     await expect(page.getByText(/206 backend tests/)).toBeVisible();
     await expect(page.getByText("AI engineering × cybersecurity")).toBeVisible();
     await expect(
-      page.getByText(/Open to AI engineering, applied AI, and secure systems internships/),
+      page.getByText(/Open to remote AI Engineer \/ Security Researcher roles and contract work/),
     ).toBeVisible();
   });
 
@@ -81,8 +81,8 @@ test.describe("portfolio smoke", () => {
 
     await page.goto("/projects/atlascore");
     await expect(page.getByRole("heading", { name: "AtlasCore" })).toBeVisible();
-    await expect(page.getByText(/717 passed/).first()).toBeVisible();
-    await expect(page.getByText(/46\/46/).first()).toBeVisible();
+    await expect(page.getByText(/709 passed/).first()).toBeVisible();
+    await expect(page.getByText(/100% deterministic eval pass/).first()).toBeVisible();
     await expect(page.getByText(/FORCE RLS/).first()).toBeVisible();
     await expect(page.getByText(/Workspace UI v2/i).first()).toBeVisible();
     await expect(page.getByText(/Not shipped/i).first()).toBeVisible();

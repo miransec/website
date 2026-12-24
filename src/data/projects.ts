@@ -118,7 +118,7 @@ export const projects: Project[] = [
     focus: ["FORCE RLS", "Hybrid retrieval", "Grounded AI", "Workspace UI"],
     techLine: ["PostgreSQL RLS", "pgvector", "FastAPI", "Next.js"],
     proofLine:
-      "717 backend tests · 46/46 evals · FORCE RLS · pgvector · UI v2",
+      "709 backend tests · 100% deterministic eval pass · FORCE RLS · pgvector · UI v2",
     featured: true,
     technologies: [
       "Python",
@@ -134,8 +134,8 @@ export const projects: Project[] = [
       "Vitest",
     ],
     highlights: [
-      "717 backend tests passed · 0 failed",
-      "46/46 deterministic evaluation cases · 100% pass rate",
+      "709 backend tests passed · 0 failed",
+      "100% deterministic evaluation pass rate",
       "FORCE RLS · restricted runtime DB role · live membership revalidation",
       "Hybrid FTS + pgvector retrieval with Reciprocal Rank Fusion",
       "Evidence-first answering with citation validation and abstention",
@@ -303,11 +303,9 @@ export const vaanideskLimitations = [
 export const atlascoreMetrics = {
   uiVersion: "UI v2",
   latestCommit: "9d62e33",
-  backendTests: { passed: 717, failed: 0 },
+  backendTests: { passed: 709, failed: 0 },
   targetedDbSecurityTests: { passed: 216 },
   evaluations: {
-    passed: 46,
-    total: 46,
     passRate: "100%",
   },
   quality: {

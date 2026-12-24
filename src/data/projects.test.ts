@@ -80,10 +80,9 @@ describe("project data integrity", () => {
   });
 
   it("keeps verified AtlasCore UI v2 metrics coherent", () => {
-    expect(atlascoreMetrics.backendTests.passed).toBe(717);
+    expect(atlascoreMetrics.backendTests.passed).toBe(709);
     expect(atlascoreMetrics.backendTests.failed).toBe(0);
-    expect(atlascoreMetrics.evaluations.passed).toBe(46);
-    expect(atlascoreMetrics.evaluations.total).toBe(46);
+    expect(atlascoreMetrics.evaluations.passRate).toBe("100%");
     expect(atlascoreMetrics.targetedDbSecurityTests.passed).toBe(216);
     expect(atlascoreMetrics.quality.mypySourceFiles).toBe(90);
     expect(atlascoreMetrics.latestCommit).toBe("9d62e33");
@@ -241,7 +240,8 @@ describe("navigation and critical links", () => {
       "AI engineer building secure, intelligent systems.",
     );
     expect(siteConfig.summary).toContain("authorization");
-    expect(siteConfig.availability).toContain("internships");
+    expect(siteConfig.availability).toContain("remote");
+    expect(siteConfig.availability).not.toContain("internship");
   });
 });
 
