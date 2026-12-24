@@ -280,7 +280,12 @@ export default function HomePage() {
           >
             {siteConfig.email.address}
           </a>{" "}
-          — good-faith reports stay private until a fix is out.
+          — good-faith reports stay private until a fix is out. Full
+          approach and disclosure policy:{" "}
+          <Link href="/security" className="text-accent-fg hover:underline">
+            muhammadmiran.com/security
+          </Link>
+          .
         </p>
       </section>
 

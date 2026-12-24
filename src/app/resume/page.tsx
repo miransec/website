@@ -1,24 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { existsSync } from "fs";
-import path from "path";
 import { ResumeCta } from "@/components/ResumeCta";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: "Résumé download for Miran — AI Engineer.",
+  description:
+    "Résumé download for Muhammad Miran — AI Engineer and Security Researcher.",
   alternates: { canonical: "/resume" },
   robots: { index: false, follow: true },
 };
 
 export default function ResumePage() {
-  const resumePath = path.join(
-    process.cwd(),
-    "public",
-    siteConfig.resume.path.replace(/^\//, ""),
-  );
-  const available = siteConfig.resume.available && existsSync(resumePath);
+  const available = siteConfig.resume.available;
 
   return (
     <div className="container-page py-14 md:py-20">

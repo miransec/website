@@ -207,7 +207,7 @@ describe("navigation and critical links", () => {
   it("exposes the required primary nav destinations", () => {
     expect(navLinks.map((l) => l.href)).toEqual([
       "/projects",
-      "/#security",
+      "/security",
       "/about",
       "/writing",
       "/contact",
@@ -251,7 +251,7 @@ describe("optional assets", () => {
   it("does not require profile or résumé files to exist", () => {
     const profile = path.join(process.cwd(), "public", "profile.jpg");
     const resume = path.join(process.cwd(), "public", "resume.pdf");
-    expect(siteConfig.resume.available).toBe(false);
+    expect(siteConfig.resume.available).toBe(true);
     if (!existsSync(profile)) {
       expect(existsSync(profile)).toBe(false);
     }

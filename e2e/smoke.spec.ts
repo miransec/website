@@ -119,7 +119,19 @@ test.describe("portfolio smoke", () => {
     ).toBeVisible();
 
     await page.goto("/resume");
-    await expect(page.getByText(/coming soon/i)).toBeVisible();
-    await expect(page.locator('a[href="/resume.pdf"]')).toHaveCount(0);
+    await expect(page.locator('a[href="/resume.pdf"]').first()).toBeVisible();
+  });
+
+  test("security page shows disclosure policy and tools", async ({ page }) => {
+    await page.goto("/security");
+    await expect(
+      page.getByRole("heading", { name: /Protection-first vulnerability research/i }),
+    ).toBeVisible();
+    await expect(page.getByText(/scope checked first|Scope first/i).first()).toBeVisible();
+    await expect(page.getByText(/lab-verified/i).first()).toBeVisible();
+    await expect(page.getByText("headers-auditor").first()).toBeVisible();
+    await expect(
+      page.locator('a[href="mailto:contact@muhammadmiran.com"]').first(),
+    ).toBeVisible();
   });
 });
